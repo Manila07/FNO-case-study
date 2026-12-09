@@ -1,0 +1,53 @@
+# python -m pytest -s -v   (2026-12-09)
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/swe_project
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 26 items
+
+tests/test_data.py::test_shapes_and_metadata PASSED
+tests/test_data.py::test_physically_valid PASSED
+tests/test_data.py::test_conservation train: worst mass/momentum drift 3.7e-09
+val: worst mass/momentum drift 3.1e-09
+test: worst mass/momentum drift 3.4e-09
+PASSED
+tests/test_data.py::test_no_leakage_between_splits val: closest initial state to any training one differs by 0.031 (max norm)
+test: closest initial state to any training one differs by 0.045 (max norm)
+PASSED
+tests/test_data.py::test_regeneration_is_identical PASSED
+tests/test_data.py::test_pairs_are_consecutive_snapshots PASSED
+tests/test_data.py::test_label_accuracy label error (height change) by time: [0.1, 0.21, 0.32, 0.43, 0.54] %
+PASSED
+tests/test_fno.py::test_shapes_and_resolutions[32] PASSED
+tests/test_fno.py::test_shapes_and_resolutions[64] PASSED
+tests/test_fno.py::test_shapes_and_resolutions[96] PASSED
+tests/test_fno.py::test_grid_too_small_raises PASSED
+tests/test_fno.py::test_mode_truncation PASSED
+tests/test_fno.py::test_shift_equivariance PASSED
+tests/test_fno.py::test_relative_l2_known_values PASSED
+tests/test_fno.py::test_all_parameters_get_gradients_and_loss_falls PASSED
+tests/test_fno.py::test_checkpoint_round_trip PASSED
+tests/test_solver.py::test_still_water_stays_still still water: max change 0.0e+00
+PASSED
+tests/test_solver.py::test_mass_and_momentum_are_conserved conservation: largest relative drift 2.2e-16
+PASSED
+tests/test_solver.py::test_depth_stays_positive_with_deep_depression depression: initial min h 0.109, min h over run 0.178
+PASSED
+tests/test_solver.py::test_energy_does_not_increase energy: largest relative rise between snapshots -5.1e-07
+PASSED
+tests/test_solver.py::test_dam_break_matches_exact_solution dam break L1 errors: 50: 1.699%, 100: 0.889%, 200: 0.391%, 400: 0.196% | order 1.05
+PASSED
+tests/test_solver.py::test_smooth_flow_grid_convergence smooth convergence: errors ['1.97e-04', '4.09e-05', '7.50e-06'] orders [2.27 2.45] fit 2.36
+PASSED
+tests/test_solver.py::test_small_wave_matches_linear_theory linear wave: relative error 0.29%
+PASSED
+tests/test_solver.py::test_xy_symmetry x-y symmetry: max difference 0.0e+00
+PASSED
+tests/test_solver.py::test_time_step_obeys_cfl CFL: dt 3.14e-03, combined Courant number 0.450
+PASSED
+tests/test_solver.py::test_negative_depth_is_rejected PASSED
+
+============================= 26 passed in 22.05s ==============================

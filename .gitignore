@@ -1,7 +1,9 @@
 .venv/
 __pycache__/
 *.pyc
-*.pth
+.pytest_cache/
+data/
 results_quick/
 log_*.txt
+*.pth
 .ipynb_checkpoints/

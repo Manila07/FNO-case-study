@@ -1,5 +1,5 @@
-torch>=2.0
-numpy
-matplotlib
-scipy
-psutil; sys_platform == "win32"
+numpy>=2.0,<3
+scipy>=1.14
+torch>=2.4
+matplotlib>=3.8
+pytest>=8
