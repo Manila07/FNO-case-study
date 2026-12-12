@@ -66,3 +66,9 @@ Rules for calling the outcome are in `docs/phase7_protocol.md` and were fixed be
 Data generation is bit-reproducible (hashes recorded in `results_swe/phase3`). Training uses fixed seeds, but
 floating-point results may differ in later digits between machines and library versions; expect agreement within
 seed-to-seed spread, not identical numbers.
+
+## 10. Keeping the old version in Git (suggested)
+```bash
+git tag v1-advection-burgers 1edccf4        # the earlier pushed version
+git branch legacy-v1 1edccf4
+```
