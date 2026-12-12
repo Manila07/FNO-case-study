@@ -3,7 +3,7 @@ import time
 
 import torch
 
-from .fno import FNO2d
+from .hybrid import make_model
 
 
 def rel_l2(pred, true):
@@ -30,17 +30,18 @@ def channel_scales(x_train):
     return z.pow(2).mean(dim=(0, 2, 3)).sqrt().tolist()
 
 
-def build_model(cfg, scale):
-    return FNO2d(cfg["width"], cfg["modes"], cfg["layers"], cfg["head_width"], scale)
+def build_model(cfg, scale, kind="fno"):
+    return make_model(kind, cfg, scale)
 
 
 def save_checkpoint(path, model, cfg, scale, info):
-    torch.save({"state": model.state_dict(), "config": cfg, "scale": list(scale), "info": info}, path)
+    torch.save({"state": model.state_dict(), "config": cfg, "scale": list(scale), "info": info,
+                "kind": getattr(model, "kind", "fno")}, path)
 
 
 def load_checkpoint(path):
     ck = torch.load(path, weights_only=True)
-    model = build_model(ck["config"], ck["scale"])
+    model = build_model(ck["config"], ck["scale"], ck.get("kind", "fno"))
     model.load_state_dict(ck["state"])
     model.eval()
     return model, ck

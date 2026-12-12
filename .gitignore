@@ -6,4 +6,5 @@ data/
 results_quick/
 log_*.txt
 *.pth
+results_swe/phase7/runs/*.pt
 .ipynb_checkpoints/
